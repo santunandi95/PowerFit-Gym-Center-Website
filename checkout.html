@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your PowerFit supplement order. Secure checkout with UPI, Card, and Cash on Delivery options.">
+  <title>Checkout | PowerFit Gym Center</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .checkout-layout { display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:start; }
+    @media(max-width:900px){ .checkout-layout{ grid-template-columns:1fr; } }
+    .order-success { display:none; text-align:center; padding:60px 40px; }
+    .success-icon { font-size:80px; margin-bottom:16px; }
+    .success-title { font-family:var(--font-heading); font-size:40px; font-weight:900; text-transform:uppercase; margin-bottom:8px; color:var(--neon-green); }
+    .order-id { font-size:13px; color:var(--text-muted); margin-top:8px; }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">Power<span>Fit</span></div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<div id="cursor-glow"></div>
+<div class="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">Power<span>Fit</span></a>
+    <ul class="navbar-nav" id="navMenu">
+      <li><a href="../index.html" class="nav-link">Home</a></li>
+      <li><a href="store.html"    class="nav-link">Store</a></li>
+      <li><a href="cart.html"     class="nav-link">Cart</a></li>
+      <li><a href="contact.html"  class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="cart-btn">🛒 <span>Cart</span><span class="cart-badge" style="display:none">0</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-sep">›</span><a href="store.html">Store</a><span class="breadcrumb-sep">›</span><a href="cart.html">Cart</a><span class="breadcrumb-sep">›</span><span>Checkout</span></div>
+    <h1 class="page-header-title">Secure <span class="text-neon">Checkout</span></h1>
+  </div>
+</div>
+
+<div class="form-page">
+  <div class="container">
+
+    <!-- Order Success -->
+    <div class="form-card order-success" id="orderSuccess">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Order Placed!</div>
+      <p style="color:var(--text-secondary);font-size:16px;max-width:400px;margin:0 auto">Your order has been received. We'll send a confirmation to your email shortly.</p>
+      <div class="order-id">Order ID: PF-<span id="orderId"></span></div>
+      <div style="margin-top:32px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <a href="store.html" class="btn btn-primary">Continue Shopping</a>
+        <a href="../index.html" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+
+    <div class="checkout-layout" id="checkoutMain">
+      <!-- Checkout Form -->
+      <div class="form-card">
+        <div class="form-title">Delivery Details</div>
+        <div class="form-subtitle">Fill in your information to complete the order.</div>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name *</label>
+              <input type="text" id="fullName" class="form-control" placeholder="John Doe">
+              <div class="form-error" id="fullNameError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input type="email" id="email" class="form-control" placeholder="john@email.com">
+              <div class="form-error" id="emailError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number *</label>
+              <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210">
+              <div class="form-error" id="phoneError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pincode">Pincode</label>
+              <input type="text" id="pincode" class="form-control" placeholder="400001">
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="address">Delivery Address *</label>
+              <textarea id="address" class="form-control" placeholder="Street address, city, state..."></textarea>
+              <div class="form-error" id="addressError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="checkoutProduct">Select Product *</label>
+              <select id="checkoutProduct" class="form-control">
+                <option value="">-- Select Product --</option>
+                <option value="1">Gold Whey Protein — ₹2,499</option>
+                <option value="2">Creatine Monohydrate — ₹999</option>
+                <option value="3">Extreme Mass Gainer — ₹1,899</option>
+                <option value="4">BCAA 2:1:1 — ₹1,299</option>
+                <option value="5">Pre Workout Ignite — ₹1,599</option>
+              </select>
+              <div class="form-error" id="checkoutProductError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qty">Quantity *</label>
+              <select id="qty" class="form-control">
+                <option value="">-- Select Qty --</option>
+                <option value="1">1</option><option value="2">2</option>
+                <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+              </select>
+              <div class="form-error" id="qtyError"></div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Payment Method *</label>
+              <div class="payment-options">
+                <div class="payment-option">
+                  <input type="radio" name="payment" id="payUPI" value="upi" checked>
+                  <label for="payUPI"><span class="payment-icon">📱</span>UPI</label>
+                </div>
+                <div class="payment-option">
+                  <input type="radio" name="payment" id="payCard" value="card">
+                  <label for="payCard"><span class="payment-icon">💳</span>Card</label>
+                </div>
+                <div class="payment-option">
+                  <input type="radio" name="payment" id="payCOD" value="cod">
+                  <label for="payCOD"><span class="payment-icon">💵</span>COD</label>
+                </div>
+                <div class="payment-option">
+                  <input type="radio" name="payment" id="payNetBanking" value="netbanking">
+                  <label for="payNetBanking"><span class="payment-icon">🏦</span>Net Banking</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="notes">Special Notes</label>
+              <textarea id="notes" class="form-control" style="min-height:80px" placeholder="Any special instructions for delivery..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+            🛒 Place Order Securely
+          </button>
+          <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px">🔒 Your data is protected with 256-bit encryption</p>
+        </form>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div>
+        <div class="cart-summary">
+          <div class="summary-title">Order Summary</div>
+          <div id="checkoutItems" style="margin-bottom:16px;display:flex;flex-direction:column;gap:10px">
+            <!-- Filled by JS -->
+          </div>
+          <div class="summary-row"><span>Subtotal</span><span class="amount" id="summarySubtotal">₹0</span></div>
+          <div class="summary-row"><span>GST (18%)</span><span class="amount" id="summaryTax">₹0</span></div>
+          <div class="summary-row"><span>Shipping</span><span style="color:var(--neon-green)">FREE</span></div>
+          <div class="summary-row total"><span>Total</span><span class="amount" id="summaryTotal">₹0</span></div>
+        </div>
+        <div style="background:rgba(57,255,20,0.05);border:1px solid rgba(57,255,20,0.2);border-radius:var(--radius-md);padding:20px;margin-top:16px">
+          <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;text-transform:uppercase;margin-bottom:10px;color:var(--neon-green)">✅ Secure Purchase</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary)">
+            <li>✓ Authentic products only</li>
+            <li>✓ Free delivery on all orders</li>
+            <li>✓ Easy 7-day returns</li>
+            <li>✓ 24/7 customer support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>PowerFit</span> Gym Center.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  /* Generate order ID on page load */
+  document.getElementById('orderId').textContent = Math.random().toString(36).substr(2,9).toUpperCase();
+
+  /* Populate checkout items from cart */
+  document.addEventListener('DOMContentLoaded', () => {
+    const cart  = getCart();
+    const items = document.getElementById('checkoutItems');
+    if (items) {
+      if (cart.length === 0) {
+        items.innerHTML = '<p style="color:var(--text-muted);font-size:13px">No items. <a href="store.html" style="color:var(--neon-green)">Go to Store</a></p>';
+      } else {
+        items.innerHTML = cart.map(i => `
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05)">
+            <span style="color:var(--text-secondary)">${i.name} × ${i.qty}</span>
+            <span style="color:var(--neon-green);font-weight:700">₹${(i.price * i.qty).toLocaleString()}</span>
+          </div>
+        `).join('');
+      }
+    }
+  });
+</script>
+</body>
+</html>

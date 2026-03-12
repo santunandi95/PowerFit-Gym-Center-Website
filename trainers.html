@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet PowerFit's expert certified trainers. Book a session with our strength, HIIT, CrossFit, and yoga specialists.">
+  <title>Our Trainers | PowerFit Gym Center</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .trainer-detail-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:28px; }
+    .booking-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:9000; align-items:center; justify-content:center; padding:20px; }
+    .booking-modal.open { display:flex; }
+    .booking-box { background:var(--bg-card); border:1px solid var(--border-neon); border-radius:var(--radius-lg); padding:40px; max-width:480px; width:100%; position:relative; }
+    .modal-close { position:absolute; top:16px; right:20px; font-size:24px; cursor:pointer; color:var(--text-muted); }
+    .modal-close:hover { color:var(--accent-red); }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">Power<span>Fit</span></div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<div id="cursor-glow"></div>
+<div class="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">Power<span>Fit</span></a>
+    <ul class="navbar-nav" id="navMenu">
+      <li><a href="../index.html"   class="nav-link">Home</a></li>
+      <li><a href="about.html"      class="nav-link">About</a></li>
+      <li><a href="membership.html" class="nav-link">Membership</a></li>
+      <li><a href="trainers.html"   class="nav-link active">Trainers</a></li>
+      <li><a href="store.html"      class="nav-link">Store</a></li>
+      <li><a href="contact.html"    class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="cart-btn">🛒 <span>Cart</span><span class="cart-badge" style="display:none">0</span></a>
+      <a href="login.html" class="btn-nav-cta">Join Now</a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-sep">›</span><span>Trainers</span></div>
+    <h1 class="page-header-title">Our <span class="text-neon">Expert</span> Trainers</h1>
+    <p style="color:var(--text-secondary);margin-top:8px">NASM certified coaches dedicated to your transformation.</p>
+  </div>
+</div>
+
+<!-- Trainers Grid -->
+<section class="section bg-primary">
+  <div class="container">
+    <div class="trainer-detail-grid">
+
+      <!-- Marcus -->
+      <div class="trainer-card reveal stagger-1">
+        <div class="trainer-img-wrap">
+          <img src="../images/trainer_marcus.png" alt="Marcus Steel" loading="lazy">
+          <div class="trainer-overlay"></div>
+          <div class="trainer-social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+          </div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">Marcus Steel</div>
+          <div class="trainer-role">Strength & Powerlifting</div>
+          <div class="trainer-bio">10+ years coaching competitive powerlifters and bodybuilders. Marcus holds an NSCA-CSCS certification and has helped 200+ clients hit lifetime PRs.</div>
+          <div style="margin:14px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Strength Coaching</span><span>95%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Nutrition</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Powerlifting</span>
+            <span class="trainer-tag">Hypertrophy</span>
+            <span class="trainer-tag">Olympic Lifting</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-3" onclick="openBooking('Marcus Steel')">Book a Session</button>
+        </div>
+      </div>
+
+      <!-- Sarah -->
+      <div class="trainer-card reveal stagger-2">
+        <div class="trainer-img-wrap">
+          <img src="../images/trainer_sarah.png" alt="Sarah Blaze" loading="lazy">
+          <div class="trainer-overlay"></div>
+          <div class="trainer-social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+          </div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">Sarah Blaze</div>
+          <div class="trainer-role">HIIT & Fat Loss Specialist</div>
+          <div class="trainer-bio">NASM-CPT certified with 7 years of experience. Sarah specialises in metabolic conditioning and helping clients achieve lean, athletic physiques quickly.</div>
+          <div style="margin:14px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>HIIT & Cardio</span><span>98%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:98%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Fat Loss Programming</span><span>92%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:92%"></div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">HIIT</span>
+            <span class="trainer-tag">Fat Loss</span>
+            <span class="trainer-tag">Cardio</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-3" onclick="openBooking('Sarah Blaze')">Book a Session</button>
+        </div>
+      </div>
+
+      <!-- Jake -->
+      <div class="trainer-card reveal stagger-3">
+        <div class="trainer-img-wrap">
+          <img src="../images/trainer_jake.png" alt="Jake Ryker" loading="lazy">
+          <div class="trainer-overlay"></div>
+          <div class="trainer-social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+          </div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">Jake Ryker</div>
+          <div class="trainer-role">CrossFit & Endurance</div>
+          <div class="trainer-bio">Former Top 50 CrossFit Open athlete and Level 2 CrossFit trainer. Jake builds athletic performance through functional movements and conditioning.</div>
+          <div style="margin:14px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>CrossFit Coaching</span><span>96%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:96%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Endurance Training</span><span>88%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:88%"></div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">CrossFit</span>
+            <span class="trainer-tag">Endurance</span>
+            <span class="trainer-tag">Functional</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-3" onclick="openBooking('Jake Ryker')">Book a Session</button>
+        </div>
+      </div>
+
+      <!-- Lisa -->
+      <div class="trainer-card reveal stagger-4">
+        <div class="trainer-img-wrap">
+          <img src="../images/trainer_lisa.png" alt="Lisa Zen" loading="lazy">
+          <div class="trainer-overlay"></div>
+          <div class="trainer-social-links">
+            <a href="#" class="social-link">📘</a>
+            <a href="#" class="social-link">📸</a>
+          </div>
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-name">Lisa Zen</div>
+          <div class="trainer-role">Yoga & Mobility Expert</div>
+          <div class="trainer-bio">RYT-500 certified yoga instructor and corrective exercise specialist. Lisa helps clients improve flexibility, mobility, posture, and mental wellness.</div>
+          <div style="margin:14px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Yoga & Mindfulness</span><span>99%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:99%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px"><span>Mobility & Recovery</span><span>94%</span></div>
+            <div class="skill-bar"><div class="skill-progress" style="width:94%"></div></div>
+          </div>
+          <div class="trainer-tags">
+            <span class="trainer-tag">Yoga</span>
+            <span class="trainer-tag">Pilates</span>
+            <span class="trainer-tag">Mobility</span>
+          </div>
+          <button class="btn btn-primary w-100 mt-3" onclick="openBooking('Lisa Zen')">Book a Session</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Trainer Booking Modal -->
+<div class="booking-modal" id="bookingModal">
+  <div class="booking-box">
+    <div class="modal-close" onclick="closeBooking()">✕</div>
+    <div class="form-title" style="font-size:28px">Book a Session</div>
+    <div class="form-subtitle" id="bookingTrainerName" style="color:var(--neon-green)">with Trainer</div>
+    <form id="bookingForm">
+      <div class="form-group mt-3">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-control" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" placeholder="john@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Date</label>
+        <input type="date" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Session Type</label>
+        <select class="form-control">
+          <option>1-on-1 Personal Training</option>
+          <option>Group Class</option>
+          <option>Online Coaching</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mt-2">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>PowerFit</span> Gym Center. All rights reserved.</p>
+      <p class="footer-copy"><a href="../index.html" style="color:var(--neon-green)">← Back to Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  function openBooking(trainerName) {
+    document.getElementById('bookingTrainerName').textContent = 'with ' + trainerName;
+    document.getElementById('bookingModal').classList.add('open');
+  }
+  function closeBooking() {
+    document.getElementById('bookingModal').classList.remove('open');
+  }
+  document.getElementById('bookingModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeBooking();
+  });
+  document.getElementById('bookingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    closeBooking();
+    showToast('Session booked! We\'ll confirm via email. 🏋️', 'success');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact PowerFit Gym Center — get in touch for inquiries, membership, trainer bookings, and more.">
+  <title>Contact Us | PowerFit Gym Center</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">Power<span>Fit</span></div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<div id="cursor-glow"></div>
+<div class="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">Power<span>Fit</span></a>
+    <ul class="navbar-nav" id="navMenu">
+      <li><a href="../index.html"   class="nav-link">Home</a></li>
+      <li><a href="about.html"      class="nav-link">About</a></li>
+      <li><a href="membership.html" class="nav-link">Membership</a></li>
+      <li><a href="trainers.html"   class="nav-link">Trainers</a></li>
+      <li><a href="store.html"      class="nav-link">Store</a></li>
+      <li><a href="contact.html"    class="nav-link active">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="cart-btn">🛒 <span>Cart</span><span class="cart-badge" style="display:none">0</span></a>
+      <a href="login.html" class="btn-nav-cta">Join Now</a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-sep">›</span><span>Contact</span></div>
+    <h1 class="page-header-title">Get In <span class="text-neon">Touch</span></h1>
+    <p style="color:var(--text-secondary);margin-top:8px">We'd love to hear from you. Reach out anytime.</p>
+  </div>
+</div>
+
+<!-- Contact Section -->
+<section class="section bg-primary">
+  <div class="container">
+    <div class="contact-layout">
+      <!-- Info -->
+      <div>
+        <span class="section-label">Contact Info</span>
+        <h2 class="section-title" style="font-size:clamp(28px,4vw,48px);margin-bottom:32px">We're Here to <span class="text-neon">Help</span></h2>
+
+        <div class="contact-info-card reveal stagger-1">
+          <div class="contact-info-icon">📍</div>
+          <div class="contact-info-title">Visit Us</div>
+          <div class="contact-info-text">42 Fitness Avenue, Bandra West<br>Mumbai, Maharashtra 400050</div>
+        </div>
+        <div class="contact-info-card reveal stagger-2">
+          <div class="contact-info-icon">📞</div>
+          <div class="contact-info-title">Call Us</div>
+          <div class="contact-info-text">
+            <a href="tel:+919876543210" style="color:var(--neon-green)">+91 98765 43210</a><br>
+            <span style="font-size:12px;color:var(--text-muted)">Mon–Sat, 6am–10pm</span>
+          </div>
+        </div>
+        <div class="contact-info-card reveal stagger-3">
+          <div class="contact-info-icon">✉️</div>
+          <div class="contact-info-title">Email Us</div>
+          <div class="contact-info-text">
+            <a href="mailto:hello@powerfit.in" style="color:var(--neon-green)">hello@powerfit.in</a><br>
+            <span style="font-size:12px;color:var(--text-muted)">Response within 24 hours</span>
+          </div>
+        </div>
+        <div class="contact-info-card reveal stagger-4">
+          <div class="contact-info-icon">🕐</div>
+          <div class="contact-info-title">Opening Hours</div>
+          <div class="contact-info-text">
+            Mon – Fri: 5:30 AM – 11:00 PM<br>
+            Sat – Sun: 6:00 AM – 9:00 PM<br>
+            <span style="color:var(--neon-green);font-size:13px">24/7 for Elite members</span>
+          </div>
+        </div>
+        <!-- Map Embed Placeholder -->
+        <div class="map-embed reveal mt-3">
+          <div style="text-align:center;color:var(--text-muted)">
+            <div style="font-size:40px;margin-bottom:8px">🗺️</div>
+            <div style="font-size:14px">42 Fitness Avenue, Bandra West, Mumbai</div>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-neon-outline btn-sm mt-2">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="form-card reveal-right">
+        <div class="form-title">Send a Message</div>
+        <div class="form-subtitle">Fill out the form and we'll get back to you within 24 hours.</div>
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cName">Full Name *</label>
+              <input type="text" id="cName" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cEmail">Email *</label>
+              <input type="email" id="cEmail" class="form-control" placeholder="john@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cPhone">Phone Number</label>
+              <input type="tel" id="cPhone" class="form-control" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cSubject">Subject</label>
+              <select id="cSubject" class="form-control">
+                <option>Membership Inquiry</option>
+                <option>Personal Training</option>
+                <option>Supplement Store</option>
+                <option>Group Classes</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="cMessage">Message *</label>
+              <textarea id="cMessage" class="form-control" placeholder="Tell us how we can help you..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Send Message 📨</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter mini CTA -->
+<section style="background:var(--bg-secondary);padding:60px 0;border-top:1px solid var(--border-color)">
+  <div class="container" style="text-align:center">
+    <h2 style="font-family:var(--font-heading);font-size:clamp(24px,4vw,40px);font-weight:800;text-transform:uppercase;margin-bottom:8px">Follow Us on <span class="text-neon">Social</span></h2>
+    <p style="color:var(--text-secondary);margin-bottom:24px">Stay updated with workouts, tips, and exclusive offers.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="#" class="btn btn-outline" style="gap:8px">📘 Facebook</a>
+      <a href="#" class="btn btn-outline" style="gap:8px">📸 Instagram</a>
+      <a href="#" class="btn btn-outline" style="gap:8px">▶️ YouTube</a>
+      <a href="#" class="btn btn-outline" style="gap:8px">🐦 Twitter</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 <span>PowerFit</span> Gym Center. All rights reserved.</p>
+      <p class="footer-copy"><a href="../index.html" style="color:var(--neon-green)">← Back to Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  /* initContactForm is called by cart.js DOMContentLoaded */
+</script>
+</body>
+</html>

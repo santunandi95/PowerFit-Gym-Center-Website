@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login or create your PowerFit account to access exclusive member features, track progress, and more.">
+  <title>Login / Sign Up | PowerFit Gym Center</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <style>
+    .login-page {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: calc(var(--navbar-height) + 40px) 24px 60px;
+      background: radial-gradient(ellipse at 20% 50%, rgba(57,255,20,0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(57,255,20,0.03) 0%, transparent 50%),
+                  var(--bg-primary);
+    }
+    .login-container { width:100%; max-width:480px; }
+    .login-logo { text-align:center; margin-bottom:32px; }
+    .login-logo-text { font-family:var(--font-heading); font-size:36px; font-weight:900; text-transform:uppercase; }
+    .login-logo-text span { color:var(--neon-green); }
+    .login-logo-sub { font-size:14px; color:var(--text-muted); margin-top:4px; }
+    .social-login-btns { display:flex; gap:12px; }
+    .social-login-btn {
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:12px;
+      background:var(--bg-secondary);
+      border:1px solid var(--border-color);
+      border-radius:var(--radius-sm);
+      font-size:13px;
+      font-weight:600;
+      color:var(--text-secondary);
+      cursor:pointer;
+      transition:var(--transition);
+    }
+    .social-login-btn:hover { border-color:var(--border-neon); color:var(--neon-green); }
+    .password-wrap { position:relative; }
+    .toggle-pass { position:absolute; right:14px; top:50%; transform:translateY(-50%); cursor:pointer; color:var(--text-muted); font-size:16px; background:none; border:none; transition:var(--transition); }
+    .toggle-pass:hover { color:var(--neon-green); }
+    .remember-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .checkbox-wrap { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-secondary); cursor:pointer; }
+    .checkbox-wrap input { accent-color:var(--neon-green); width:16px; height:16px; }
+    .forgot-link { font-size:13px; color:var(--neon-green); }
+    .forgot-link:hover { text-decoration:underline; }
+    .terms-text { font-size:12px; color:var(--text-muted); text-align:center; margin-top:16px; }
+    .terms-text a { color:var(--neon-green); }
+    .strength-bar { height:4px; background:rgba(255,255,255,0.08); border-radius:2px; margin-top:8px; overflow:hidden; display:none; }
+    .strength-fill { height:100%; border-radius:2px; transition:width 0.3s ease, background 0.3s ease; }
+    .strength-label { font-size:11px; margin-top:4px; display:none; }
+  </style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo">Power<span>Fit</span></div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>
+<div id="cursor-glow"></div>
+<div class="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">Power<span>Fit</span></a>
+    <ul class="navbar-nav" id="navMenu">
+      <li><a href="../index.html"   class="nav-link">Home</a></li>
+      <li><a href="membership.html" class="nav-link">Membership</a></li>
+      <li><a href="store.html"      class="nav-link">Store</a></li>
+      <li><a href="contact.html"    class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="cart.html" class="cart-btn">🛒 <span>Cart</span><span class="cart-badge" style="display:none">0</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<div class="login-page">
+  <div class="login-container">
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo-text">Power<span>Fit</span></div>
+      <div class="login-logo-sub">Your transformation starts here</div>
+    </div>
+
+    <!-- Auth Tabs -->
+    <div class="auth-wrap">
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-target="loginPanel" id="loginTab">Login</div>
+        <div class="auth-tab" data-target="signupPanel" id="signupTab">Sign Up</div>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-panel active" id="loginPanel">
+        <form id="loginForm">
+          <!-- Social Logins -->
+          <div class="social-login-btns mb-3">
+            <div class="social-login-btn" onclick="showToast('Google login coming soon!','info')">🇬 Google</div>
+            <div class="social-login-btn" onclick="showToast('Facebook login coming soon!','info')">📘 Facebook</div>
+          </div>
+          <div class="divider">or login with email</div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="john@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPass">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPass" class="form-control" placeholder="Enter your password" required>
+              <button class="toggle-pass" type="button" onclick="togglePass('loginPass', this)">👁️</button>
+            </div>
+          </div>
+          <div class="remember-row">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="rememberMe"> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Login to Account</button>
+          <p class="terms-text mt-2">Don't have an account? <a href="#" onclick="switchTab('signupPanel')">Sign up free →</a></p>
+        </form>
+      </div>
+
+      <!-- SIGNUP PANEL -->
+      <div class="auth-panel" id="signupPanel">
+        <form id="signupForm">
+          <div class="social-login-btns mb-3">
+            <div class="social-login-btn" onclick="showToast('Google signup coming soon!','info')">🇬 Google</div>
+            <div class="social-login-btn" onclick="showToast('Facebook signup coming soon!','info')">📘 Facebook</div>
+          </div>
+          <div class="divider">or sign up with email</div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label class="form-label" for="signupFirst">First Name</label>
+              <input type="text" id="signupFirst" class="form-control" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="signupLast">Last Name</label>
+              <input type="text" id="signupLast" class="form-control" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" class="form-control" placeholder="john@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupPhone">Phone Number</label>
+            <input type="tel" id="signupPhone" class="form-control" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupPass">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="signupPass" class="form-control" placeholder="Create a strong password" required oninput="checkStrength(this.value)">
+              <button class="toggle-pass" type="button" onclick="togglePass('signupPass', this)">👁️</button>
+            </div>
+            <div class="strength-bar" id="strengthBar"><div class="strength-fill" id="strengthFill"></div></div>
+            <div class="strength-label" id="strengthLabel"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupConfirm">Confirm Password</label>
+            <div class="password-wrap">
+              <input type="password" id="signupConfirm" class="form-control" placeholder="Repeat your password" required>
+              <button class="toggle-pass" type="button" onclick="togglePass('signupConfirm', this)">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signupGoal">Fitness Goal</label>
+            <select id="signupGoal" class="form-control">
+              <option value="">Select your goal</option>
+              <option>Muscle Gain</option>
+              <option>Weight Loss</option>
+              <option>General Fitness</option>
+              <option>Strength Training</option>
+              <option>Endurance / Cardio</option>
+            </select>
+          </div>
+          <label class="checkbox-wrap mb-3">
+            <input type="checkbox" id="agreeTerms" required> I agree to the <a href="#" class="forgot-link">Terms of Service</a> &amp; <a href="#" class="forgot-link">Privacy Policy</a>
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Create Account 💪</button>
+          <p class="terms-text mt-2">Already a member? <a href="#" onclick="switchTab('loginPanel')">Login here →</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/cart.js"></script>
+<script>
+  /* Tab switching */
+  function switchTab(panelId) {
+    document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(panelId).classList.add('active');
+    const tabId = panelId === 'loginPanel' ? 'loginTab' : 'signupTab';
+    document.getElementById(tabId).classList.add('active');
+  }
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchTab(tab.dataset.target));
+  });
+
+  /* Toggle Password Visibility */
+  function togglePass(inputId, btn) {
+    const input = document.getElementById(inputId);
+    input.type = input.type === 'password' ? 'text' : 'password';
+    btn.textContent = input.type === 'password' ? '👁️' : '🙈';
+  }
+
+  /* Password Strength Checker */
+  function checkStrength(pass) {
+    const bar   = document.getElementById('strengthBar');
+    const fill  = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    bar.style.display = 'block';
+    label.style.display = 'block';
+
+    let score = 0;
+    if (pass.length >= 8)           score++;
+    if (/[A-Z]/.test(pass))         score++;
+    if (/[0-9]/.test(pass))         score++;
+    if (/[^a-zA-Z0-9]/.test(pass))  score++;
+
+    const levels = [
+      { w:'20%', bg:'#FF3333', text:'Weak' },
+      { w:'40%', bg:'#FF6B00', text:'Fair' },
+      { w:'70%', bg:'#FFD700', text:'Good' },
+      { w:'100%',bg:'#39FF14', text:'Strong ✓' },
+    ];
+    const lvl = levels[Math.min(score, 3)];
+    fill.style.width      = lvl.w;
+    fill.style.background = lvl.bg;
+    label.textContent     = lvl.text;
+    label.style.color     = lvl.bg;
+  }
+</script>
+</body>
+</html>
